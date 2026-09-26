@@ -5,9 +5,10 @@
       "type": "minecraft:rarity_filter",
       "chance": 128
     }, {
-      "type": "minecraft:random_offset",
-      "xz_spread": 8,
-      "y_spread": 0
+      "type": "minecraft:offset",
+      "x": 8,
+      "z": 8,
+      "y": 0
     }, {
       "type": "minecraft:height_range",
       "height": {
@@ -23,13 +24,18 @@
       "type": "minecraft:count",
       "count": 24
     }, {
-      "type": "minecraft:random_offset",
-      "xz_spread": {
+      "type": "minecraft:offset",
+      "x": {
         "type": "minecraft:uniform",
         "min_inclusive": -6,
         "max_inclusive": 6
       },
-      "y_spread": {
+      "z": {
+        "type": "minecraft:uniform",
+        "min_inclusive": -6,
+        "max_inclusive": 6
+      },
+      "y": {
         "type": "minecraft:uniform",
         "min_inclusive": -6,
         "max_inclusive": 6
