@@ -13,6 +13,10 @@ java {
     withJavadocJar()
 }
 
+tasks.withType(JavaCompile).configureEach {
+    options.release = java_version.toInteger()
+}
+
 repositories {
     /* always temporarily comment out next line if building jars */
     mavenLocal()

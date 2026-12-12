@@ -118,7 +118,7 @@ public class Sickle extends Item {
       return InteractionResult.SUCCESS;
     } else if ((state.is(SICKLE_PLUCKABLE_BLOCKS))) {
       playSweepFeedback(serverLevel, player, context.getHand(), pos, state, 0.8F, 1.0F);
-      level.playSound(null, pos, SoundEvents.BUBBLE_POP, SoundSource.BLOCKS, 1.0F, 1.0F);
+      level.playSound(null, pos, SoundEvents.HUD_BUBBLE_POP, SoundSource.BLOCKS, 1.0F, 1.0F);
       stack.hurtAndBreak(1, player, player.getEquipmentSlotForItem(stack));
       aoeMow(level, player, state, pos, SICKLE_PLUCKABLE_BLOCKS);
       return InteractionResult.SUCCESS;
@@ -237,7 +237,7 @@ public class Sickle extends Item {
   }
 
   private static void playSweepFeedback(ServerLevel level, Player player, InteractionHand hand, BlockPos pos, BlockState state, float volume, float pitch) {
-    level.playSound(null, pos, state.getSoundType().getBreakSound(), SoundSource.BLOCKS, volume, pitch);
+    state.getSounds(level).breakSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, volume, pitch));
     player.swing(hand, SwingAnimation.DEFAULT, true);
     level.sendParticles(ParticleTypes.SWEEP_ATTACK, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1, 0, 0, 0, 0);
   }

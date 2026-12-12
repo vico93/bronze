@@ -2,9 +2,8 @@ package com.khazoda.bronze.item;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -38,14 +37,12 @@ public class FarmersDelightKnife extends Item {
   public static final TagKey<Block> MINEABLE_WITH_KNIFE = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("farmersdelight", "mineable/knife"));
 
   public static Properties createProperties(ResourceKey<Item> id, ToolMaterial material) {
-    HolderGetter<Block> holderGetter = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
-
     return new Properties().durability(material.durability()).repairable(material.repairItems()).enchantable(material.enchantmentValue())
         .attributes(createAttributes(material, 0.5F, -2.0F))
-        .component(DataComponents.TOOL, new Tool(
+        .delayedComponent(DataComponents.TOOL, registries -> new Tool(
             List.of(
-                Tool.Rule.deniesDrops(holderGetter.getOrThrow(material.incorrectBlocksForDrops())),
-                Tool.Rule.minesAndDrops(holderGetter.getOrThrow(MINEABLE_WITH_KNIFE), material.speed())
+                Tool.Rule.deniesDrops(registries.lookupOrThrow(Registries.BLOCK).getOrThrow(material.incorrectBlocksForDrops())),
+                Tool.Rule.minesAndDrops(registries.lookupOrThrow(Registries.BLOCK).get(MINEABLE_WITH_KNIFE).<HolderSet<Block>>map(tag -> tag).orElseGet(HolderSet::empty), material.speed())
             ), 1.0F, 1, false))
         .component(DataComponents.WEAPON, new Weapon(2))
         .setId(id);

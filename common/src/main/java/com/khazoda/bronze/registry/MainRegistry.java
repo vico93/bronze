@@ -18,7 +18,8 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -89,15 +90,15 @@ public final class MainRegistry {
   /**
    * ==========[ Blocks + BlockItems ]==========
    */
-  public static final BlockEntry<Block, BlockItem> TIN_ORE = blockWithItem("tin_ore_block", 2.5F, 0.0F, MapColor.STONE, NoteBlockInstrument.BASEDRUM, SoundType.STONE).addToTab(TAB);
-  public static final BlockEntry<Block, BlockItem> DEEPSLATE_TIN_ORE = blockWithItem("deepslate_tin_ore_block", 3.5F, 0.0F, MapColor.DEEPSLATE, NoteBlockInstrument.BASEDRUM, SoundType.DEEPSLATE).addToTab(TAB);
-  public static final BlockEntry<Block, BlockItem> RAW_TIN_BLOCK = blockWithItem("raw_tin_block", 2.5F, 6.0F, MapColor.TERRACOTTA_WHITE, NoteBlockInstrument.BASEDRUM, SoundType.COPPER).addToTab(TAB);
-  public static final BlockEntry<Block, BlockItem> TIN_BLOCK = blockWithItem("tin_block", 2.5F, 6.0F, MapColor.TERRACOTTA_WHITE, NoteBlockInstrument.IRON_XYLOPHONE, SoundType.COPPER).addToTab(TAB);
-  public static final BlockEntry<Block, BlockItem> CHISELED_TIN = blockWithItem("chiseled_tin", 2.5F, 6.0F, MapColor.TERRACOTTA_WHITE, NoteBlockInstrument.IRON_XYLOPHONE, SoundType.COPPER).addToTab(TAB);
-  public static final BlockEntry<Block, BlockItem> CUT_TIN = blockWithItem("cut_tin", 2.5F, 6.0F, MapColor.TERRACOTTA_WHITE, NoteBlockInstrument.IRON_XYLOPHONE, SoundType.COPPER).addToTab(TAB);
-  public static final BlockEntry<Block, BlockItem> TIN_TILES = blockWithItem("tin_tiles", 2.5F, 6.0F, MapColor.TERRACOTTA_WHITE, NoteBlockInstrument.IRON_XYLOPHONE, SoundType.COPPER).addToTab(TAB);
-  public static final BlockEntry<Block, BlockItem> BRONZE_BLEND_BLOCK = blockWithItem("bronze_blend_block", 2.5F, 0.0F, MapColor.DIRT, NoteBlockInstrument.BASEDRUM, SoundType.STONE).addToTab(TAB);
-  public static final BlockEntry<Block, BlockItem> BRONZE_BLOCK = blockWithItem("bronze_block", 3.5F, 0.0F, MapColor.GOLD, NoteBlockInstrument.IRON_XYLOPHONE, SoundType.METAL).addToTab(TAB);
+  public static final BlockEntry<Block, BlockItem> TIN_ORE = blockWithItem("tin_ore_block", 2.5F, 0.0F, MapColor.STONE, NoteBlockInstrument.BASEDRUM, BlockSoundSets.STONE).addToTab(TAB);
+  public static final BlockEntry<Block, BlockItem> DEEPSLATE_TIN_ORE = blockWithItem("deepslate_tin_ore_block", 3.5F, 0.0F, MapColor.DEEPSLATE, NoteBlockInstrument.BASEDRUM, BlockSoundSets.DEEPSLATE).addToTab(TAB);
+  public static final BlockEntry<Block, BlockItem> RAW_TIN_BLOCK = blockWithItem("raw_tin_block", 2.5F, 6.0F, MapColor.TERRACOTTA_WHITE, NoteBlockInstrument.BASEDRUM, BlockSoundSets.COPPER).addToTab(TAB);
+  public static final BlockEntry<Block, BlockItem> TIN_BLOCK = blockWithItem("tin_block", 2.5F, 6.0F, MapColor.TERRACOTTA_WHITE, NoteBlockInstrument.IRON_XYLOPHONE, BlockSoundSets.COPPER).addToTab(TAB);
+  public static final BlockEntry<Block, BlockItem> CHISELED_TIN = blockWithItem("chiseled_tin", 2.5F, 6.0F, MapColor.TERRACOTTA_WHITE, NoteBlockInstrument.IRON_XYLOPHONE, BlockSoundSets.COPPER).addToTab(TAB);
+  public static final BlockEntry<Block, BlockItem> CUT_TIN = blockWithItem("cut_tin", 2.5F, 6.0F, MapColor.TERRACOTTA_WHITE, NoteBlockInstrument.IRON_XYLOPHONE, BlockSoundSets.COPPER).addToTab(TAB);
+  public static final BlockEntry<Block, BlockItem> TIN_TILES = blockWithItem("tin_tiles", 2.5F, 6.0F, MapColor.TERRACOTTA_WHITE, NoteBlockInstrument.IRON_XYLOPHONE, BlockSoundSets.COPPER).addToTab(TAB);
+  public static final BlockEntry<Block, BlockItem> BRONZE_BLEND_BLOCK = blockWithItem("bronze_blend_block", 2.5F, 0.0F, MapColor.DIRT, NoteBlockInstrument.BASEDRUM, BlockSoundSets.STONE).addToTab(TAB);
+  public static final BlockEntry<Block, BlockItem> BRONZE_BLOCK = blockWithItem("bronze_block", 3.5F, 0.0F, MapColor.GOLD, NoteBlockInstrument.IRON_XYLOPHONE, BlockSoundSets.METAL).addToTab(TAB);
   public static final BlockEntry<TinFramedGlass, BlockItem> TIN_FRAMED_GLASS = reg.blockWithItem("tin_framed_glass", (key, props) -> new TinFramedGlass(key), BlockItem::new).addToTab(TAB);
   public static final BlockEntry<CutTinSlab, BlockItem> CUT_TIN_SLAB = reg.blockWithItem("cut_tin_slab", (key, props) -> new CutTinSlab(BlockBehaviour.Properties.ofFullCopy(CUT_TIN.get()).setId(key)), BlockItem::new).addToTab(TAB);
   public static final BlockEntry<CutTinStairs, BlockItem> CUT_TIN_STAIRS = reg.blockWithItem("cut_tin_stairs", (key, props) -> new CutTinStairs(CUT_TIN.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CUT_TIN.get()).setId(key)), BlockItem::new).addToTab(TAB);
@@ -132,7 +133,7 @@ public final class MainRegistry {
     }
   }
 
-  private static BlockEntry<Block, BlockItem> blockWithItem(String name, float destroyTime, float explosionResistance, MapColor mapColor, NoteBlockInstrument instrument, SoundType soundType) {
-    return reg.blockWithItem(name, (key, props) -> new Block(BlockBehaviour.Properties.of().strength(destroyTime, explosionResistance).mapColor(mapColor).instrument(instrument).sound(soundType).requiresCorrectToolForDrops().setId(key)), BlockItem::new);
+  private static BlockEntry<Block, BlockItem> blockWithItem(String name, float destroyTime, float explosionResistance, MapColor mapColor, NoteBlockInstrument instrument, ResourceKey<BlockSoundSet> sounds) {
+    return reg.blockWithItem(name, (key, props) -> new Block(BlockBehaviour.Properties.of().strength(destroyTime, explosionResistance).mapColor(mapColor).instrument(instrument).sound(sounds).requiresCorrectToolForDrops().setId(key)), BlockItem::new);
   }
 }

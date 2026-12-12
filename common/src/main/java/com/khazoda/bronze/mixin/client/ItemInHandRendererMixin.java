@@ -31,12 +31,12 @@ public abstract class ItemInHandRendererMixin {
   private void bronze$applyTrowelDigTransform(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState state, float partialTicks, float xRot, InteractionHand hand, float attack, ItemStack itemStack, float inverseArmHeight, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, CallbackInfo ci, @Local(name = "useDuration") int useDuration) {
     if (!itemStack.is(MainRegistry.TROWEL.get())) return;
     float timeHeld = useDuration - (state.useItemRemainingTicks - partialTicks + 1.0F);
-    float progress = Mth.clamp(timeHeld / 10F, 0.0F, 1.0F);
-    float forward = bronze$easeOutQuart(Mth.clamp(progress / 0.3F, 0.0F, 1.0F));
-    float resetProgress = Mth.clamp((progress - 0.3F) / 0.7F, 0.0F, 1.0F);
+    float progress = Math.clamp(timeHeld / 10F, 0.0F, 1.0F);
+    float forward = bronze$easeOutQuart(Math.clamp(progress / 0.3F, 0.0F, 1.0F));
+    float resetProgress = Math.clamp((progress - 0.3F) / 0.7F, 0.0F, 1.0F);
     float reset = bronze$easeOut(resetProgress);
     float resetArc = Mth.sin(resetProgress * (float) Math.PI);
-    float tipRaise = Mth.clamp((progress - 0.25F) / 0.05F, 0.0F, 1.0F) * (1.0F - resetProgress);
+    float tipRaise = Math.clamp((progress - 0.25F) / 0.05F, 0.0F, 1.0F) * (1.0F - resetProgress);
 
     poseStack.translate(0.0F, 0.15F * resetArc, -0.82F * forward * (1.0F - reset));
     poseStack.rotateDegrees(Axis.XP, 16.0F * tipRaise);

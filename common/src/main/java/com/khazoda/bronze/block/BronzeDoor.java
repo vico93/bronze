@@ -3,7 +3,7 @@ package com.khazoda.bronze.block;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -16,7 +16,7 @@ public class BronzeDoor extends DoorBlock {
         .instrument(NoteBlockInstrument.IRON_XYLOPHONE)
         .pushReaction(PushReaction.POPPED)
         .mapColor(MapColor.GOLD)
-        .sound(SoundType.METAL)
+        .sound(BlockSoundSets.METAL)
         .setId(id));
   }
 }

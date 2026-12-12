@@ -34,9 +34,9 @@ public abstract class HumanoidModelMixin {
     ItemStack itemStack = state.getUseItemStackForArm(activeArm);
     if (!itemStack.is(MainRegistry.TROWEL.get())) return;
 
-    float progress = Mth.clamp(state.ticksUsingItem / 10.0F, 0.0F, 1.0F);
-    float forward = bronze$easeOutQuart(Mth.clamp(progress / 0.3F, 0.0F, 1.0F));
-    float resetProgress = Mth.clamp((progress - 0.3F) / 0.7F, 0.0F, 1.0F);
+    float progress = Math.clamp(state.ticksUsingItem / 10.0F, 0.0F, 1.0F);
+    float forward = bronze$easeOutQuart(Math.clamp(progress / 0.3F, 0.0F, 1.0F));
+    float resetProgress = Math.clamp((progress - 0.3F) / 0.7F, 0.0F, 1.0F);
     float reset = bronze$easeOut(resetProgress);
     float resetArc = Mth.sin(resetProgress * (float) Math.PI);
     float thrust = forward * (1.0F - reset);

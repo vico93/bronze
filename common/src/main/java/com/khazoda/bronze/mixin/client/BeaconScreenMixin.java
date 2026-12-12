@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(BeaconScreen.class)
 public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMenu> {
   protected BeaconScreenMixin(BeaconMenu menu, Inventory inventory, Component title) {
-    super(menu, inventory, title);
+    super(menu, inventory, title, 230, 219);
   }
 
   @Inject(method = "extractBackground", at = @At("TAIL"))
