@@ -1,7 +1,6 @@
 package com.khazoda.bronze.mixin.client;
 
 import com.khazoda.bronze.registry.MainRegistry;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
@@ -17,19 +16,21 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+// Item callbacks do not expose this pose stack after vanilla's active-use arm transform.
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class ItemInHandRendererMixin {
   @Inject(
-          method = "submitArmWithItem",
+          method = "submitArmWithItem(Lnet/minecraft/client/renderer/state/level/PlayerRenderState;Lnet/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V",
           at = @At(
                   value = "INVOKE",
                   target = "Lnet/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer;applyItemArmTransform(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V",
-                  ordinal = 1,
+                  ordinal = 1, // Generic active-use transform; ordinal 0 belongs to crossbows (26.4).
                   shift = At.Shift.AFTER
           )
   )
-  private void bronze$applyTrowelDigTransform(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState state, float partialTicks, float xRot, InteractionHand hand, float attack, ItemStack itemStack, float inverseArmHeight, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, CallbackInfo ci, @Local(name = "useDuration") int useDuration) {
+  private void bronze$applyTrowelDigTransform(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState state, float partialTicks, float xRot, InteractionHand hand, float attack, ItemStack itemStack, float inverseArmHeight, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, CallbackInfo ci) {
     if (!itemStack.is(MainRegistry.TROWEL.get())) return;
+    int useDuration = hand == InteractionHand.MAIN_HAND ? state.mainHandUseDuration : state.offHandUseDuration;
     float timeHeld = useDuration - (state.useItemRemainingTicks - partialTicks + 1.0F);
     float progress = Math.clamp(timeHeld / 10F, 0.0F, 1.0F);
     float forward = bronze$easeOutQuart(Math.clamp(progress / 0.3F, 0.0F, 1.0F));

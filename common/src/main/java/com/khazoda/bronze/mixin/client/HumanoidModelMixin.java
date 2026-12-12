@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+// The trowel pose needs the final vanilla arm rotations; item callbacks do not expose model parts.
 @Mixin(HumanoidModel.class)
 public abstract class HumanoidModelMixin {
   @Shadow
@@ -26,7 +27,7 @@ public abstract class HumanoidModelMixin {
   @Final
   public ModelPart leftArm;
 
-  @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"))
+  @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("RETURN"))
   private void bronze$applyTrowelDigPose(HumanoidRenderState state, CallbackInfo ci) {
     if (!state.isUsingItem) return;
 
