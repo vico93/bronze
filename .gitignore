@@ -19,6 +19,8 @@ build
 .gradle
 
 # other
+.opencode/
+opencode.jsonc
 eclipse
 run
 runs
