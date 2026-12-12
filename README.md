@@ -13,3 +13,14 @@
     </a>
   </div>
 </h1>
+
+This branch targets Minecraft **26.4.x** on **Fabric** with **Java 25**.
+It requires Fabric Loader **0.20.1+**, Fabric API for 26.4, and
+[KhazodaCore **1.0.4+26.4**](https://maven.khazoda.com/releases/com/khazoda/khazodacore-fabric/1.0.4+26.4/).
+
+Build with `.\gradlew.bat build` in PowerShell or `./gradlew build` on Linux/macOS.
+The playable mod jar is written to `export/`.
+
+Farmer's Delight recipes and knives remain optional. The conditional Create and
+Alloy Forgery recipes are retained, but neither integration has been verified on
+26.4 because compatible Fabric releases were not available during this port.
