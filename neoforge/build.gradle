@@ -49,17 +49,14 @@ tasks.named('processResources') {
 }
 
 tasks.named('jar') {
-    archiveFileName.set("${mod_id}-neoforge-${project.version}.jar")
     destinationDirectory.set(exportRoot)
 }
 
 tasks.named('sourcesJar') {
-    archiveFileName.set("${mod_id}-neoforge-${project.version}-sources.jar")
     destinationDirectory.set(exportRoot.dir('source'))
 }
 
 tasks.named('javadocJar') {
-    archiveFileName.set("${mod_id}-neoforge-${project.version}-javadoc.jar")
     destinationDirectory.set(exportRoot.dir('javadoc'))
 }
 

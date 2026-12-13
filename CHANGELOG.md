@@ -2,7 +2,7 @@
 
 All notable changes to this fork are documented here.
 
-## 2.3.0+26.4
+## 2.3.0
 
 ### Changed
 
