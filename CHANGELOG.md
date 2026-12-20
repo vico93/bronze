@@ -2,7 +2,7 @@
 
 All notable changes to this fork are documented here.
 
-## 2.3.0
+## 2.3.1
 
 ### Added
 
@@ -11,6 +11,11 @@ All notable changes to this fork are documented here.
 ### Changed
 
 - Update KhazodaCore to 1.1.0+26.4.
+
+## 2.3.0
+
+### Changed
+
 - Port Bronze to Minecraft 26.4 on Fabric. The Minecraft dependency allows 26.4 patch releases.
 - Update Fabric Loader, Fabric API, and KhazodaCore for Minecraft 26.4; Java 25 is required.
 - Migrate tin and bronze blocks to Minecraft's data-driven block sounds.
