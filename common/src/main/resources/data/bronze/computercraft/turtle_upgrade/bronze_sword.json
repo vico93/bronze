@@ -1,0 +1,11 @@
+{
+  "type": "computercraft:tool",
+  "adjective": {
+    "translate": "upgrade.minecraft.diamond_sword.adjective"
+  },
+  "allowEnchantments": true,
+  "breakable": "computercraft:turtle_sword_harvestable",
+  "consumeDurability": "when_enchanted",
+  "damageMultiplier": 7.7,
+  "item": "bronze:bronze_sword"
+}

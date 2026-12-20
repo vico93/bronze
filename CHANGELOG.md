@@ -4,8 +4,13 @@ All notable changes to this fork are documented here.
 
 ## 2.3.0
 
+### Added
+
+- Bronze sword, axe, pickaxe, shovel and hoe can be equipped as ComputerCraft turtle upgrades, with crafting recipes for normal and advanced turtles when ComputerCraft is present.
+
 ### Changed
 
+- Update KhazodaCore to 1.1.0+26.4.
 - Port Bronze to Minecraft 26.4 on Fabric. The Minecraft dependency allows 26.4 patch releases.
 - Update Fabric Loader, Fabric API, and KhazodaCore for Minecraft 26.4; Java 25 is required.
 - Migrate tin and bronze blocks to Minecraft's data-driven block sounds.

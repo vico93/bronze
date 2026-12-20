@@ -1,0 +1,10 @@
+{
+  "type": "computercraft:tool",
+  "adjective": {
+    "translate": "upgrade.minecraft.diamond_axe.adjective"
+  },
+  "allowEnchantments": true,
+  "consumeDurability": "when_enchanted",
+  "damageMultiplier": 6.0,
+  "item": "bronze:bronze_axe"
+}

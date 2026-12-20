@@ -16,7 +16,7 @@
 
 This branch targets Minecraft **26.4.x** on **Fabric** with **Java 25**.
 It requires Fabric Loader **0.20.1+**, Fabric API for 26.4, and
-[KhazodaCore **1.0.4+26.4**](https://maven.khazoda.com/releases/com/khazoda/khazodacore-fabric/1.0.4+26.4/).
+[KhazodaCore **1.1.0+26.4**](https://maven.khazoda.com/releases/com/khazoda/khazodacore-fabric/1.1.0+26.4/).
 
 Build with `.\gradlew.bat build` in PowerShell or `./gradlew build` on Linux/macOS.
 The playable mod jar is written to `export/`.
