@@ -2,6 +2,13 @@
 
 All notable changes to this fork are documented here.
 
+## Unreleased
+
+### Changed
+
+- Align the Fabric build with Minecraft 26.4.1.
+- Update Fabric API to 0.170.0+26.4.1.
+
 ## 2.3.1
 
 ### Added
