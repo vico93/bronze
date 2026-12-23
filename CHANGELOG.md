@@ -2,12 +2,16 @@
 
 All notable changes to this fork are documented here.
 
-## Unreleased
+## 2.3.2
 
 ### Changed
 
 - Align the Fabric build with Minecraft 26.4.1.
 - Update Fabric API to 0.170.0+26.4.1.
+
+### Fixed
+
+- Remove the advanced turtle crafting recipes and unlock advancements for bronze tools. CC: Wicked removed the advanced turtle (`computercraft:turtle_advanced`), so those files broke world creation when both mods were present; the normal turtle recipes remain.
 
 ## 2.3.1
 
